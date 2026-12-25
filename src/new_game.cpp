@@ -6,8 +6,6 @@ using namespace std;
 
 bool enter_y_or_no(){
 
-    cout << "Ви точно впевнені, що хочете почати нову гру? (y/n)\n > ";
-
     bool yrn = false;
     char buff[200];
     while(true){
@@ -15,7 +13,7 @@ bool enter_y_or_no(){
         if(cin.fail()){
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Помилка. Спробуйте ще раз.\n (y/n)\n >";
+            cout << "Помилка. Спробуйте ще раз. (y/n)\n >";
             continue;
         }
         int i = 0; 
@@ -24,19 +22,19 @@ bool enter_y_or_no(){
             yrn = true;
             i ++;
         }else if(buff[i] == 'n' || buff[i] == 'N'){
-            yrn == false;
+            yrn = false;
             i ++;
         }else{
-            cout << "Ви ввели не коректний текст, будь-ласка введіть свою відповідь ще раз.\n (y/n)\n >";
+            cout << "Ви ввели не коректний текст, будь-ласка введіть свою відповідь ще раз. (y/n)\n >";
             continue;
         }
         if(buff[i] != '\n' && buff[i] != '\t' && buff[i] != ' ' && buff[i] != '\0'){
-            cout << "Ви ввели не коректний текст, будь-ласка введіть свою відповідь ще раз.\n (y/n)\n >";
+            cout << "Ви ввели не коректний текст, будь-ласка введіть свою відповідь ще раз. (y/n)\n >";
             continue;
         }
         while(buff[i] == ' ' || buff[i] == '\t') i ++;
         if(buff[i] != '\0'){
-            cout << "Помилка, помічено зайві символи, будь-ласка спробуйте ще раз.\n (y/n)\n >";
+            cout << "Помилка, помічено зайві символи, будь-ласка спробуйте ще раз. (y/n)\n >";
             continue;
         }
         break;
@@ -85,6 +83,7 @@ Player enter_data(){
     name[id] = '\0';
     
     strcpy(p.name, name);
+    p.location_id = 0;
     return p;
 
 }
