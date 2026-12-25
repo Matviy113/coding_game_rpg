@@ -3,6 +3,7 @@
 #include "new_game.h"
 #include "locations.h"
 #include "menu_ui.h"
+#include "actions.h"
 using namespace std;
 
 void print_menu(const Player player){
@@ -52,6 +53,7 @@ void run_game(Player& player){
             }
 
             case 2: {
+                actions_on_locations(player);
                 break;
             }
 
